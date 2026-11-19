@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторна робота 3</title>
+    <link rel="styylesheet" href="style.css" >
+    <style>
+        .subscribe-btn {
+            background: #000;
+            color: #fff;
+            border-radius: 10px;
+            padding: 10px 20px;
+        }
+
+          .subscribe-btn:hover {
+         
+            background: #fff;
+            color: #000;
+        }
+
+         .videos {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 600px;
+
+            a:hover {
+                background-color: #888888;
+                color: #fff;
+            
+            }
+        }
+
+        .videos a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: #333;
+        }
+
+         .videos a img {
+            width: 140px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 6px;
+            flex-shrink: 0;
+        }
+
+        .videos a span {
+            margin-left: 15px;
+            font-family: sans-serif;
+            font-size: 15px;
+        }
+    </style>
+</head>
+<body>
+<header> 
+    <h1> IT коледж Львівської політехніки</h1>
+
+    <main>
+<section class="image">
+    <img src="https://itcollege.lviv.ua/wp-content/uploads/2022/01/logo-lit.jpg" alt="logo-it" height="300">
+</section>
+
+ <section class="button-subscribe">
+    <button class="subscribe-btn"><strong>Підписатись</strong></button>
+    <p>Тут розмізуватись основний текст сторінки</p>
+
+ </section>
+
+ <section class="video">
+    <h2>Відео</h2>
+        <video controls width="80%" height="540" >
+        <source srс="https://drive.google.com/file/d/1ok9R7G3n5yEsAUwb9Xso4AxWSvMUU7lu/view" alt="Відео" type="video/mp4" >
+        </video>
+ </section>
+
+ <section class="audio">
+    <h2>Аудіо</h2>
+    <audio controls>
+        <source src="https://drive.google.com/file/d/1-iWjpM2pJK9fqgDBDhOozy3a1UGhMn9m/view?usp=classroom_web&authuser=2" type="audio/mpeg">
+    </audio>
+ </section>
+
+ <section class="iframe">
+    <h2>Інформація</h2>
+    <iframe width="80%" height="540" src="https://www.youtube.com/?app=desktop&gl=UA&hl=uk" frameborder="0" allowfullscreen></iframe>
+ </section>
+
+ <article>
+ <section class="maps">
+<h2>Google  Maps</h2>
+<iframe src="https://www.google.com/maps/d/embed?mid=1ygRg3ICZpRmShHSCs5w_IQB8p0J3dvc&ehbc=2E312F" width="640" height="480"></iframe>
+ </section>
+</article>
+
+<aside>
+    <h2>Освітні матеріали</h2>
+    <section class="videos">
+        <a href="https://www.youtube.com/watch?v=CoqJs7JHAI4&list=PLS3dH5drwWJYbWMM9zB-Q2xgnBsbkG6jS">
+                    <img src="https://img.youtube.com/vi/CoqJs7JHAI4/0.jpg" alt="video1">
+                    <span><strong>Що ми не знаємо про гравітацію [MinutePhysics]</strong></span>
+                </a>
+                <a href="https://www.youtube.com/watch?v=mXFkGO7tuBY&list=PLS3dH5drwWJYbWMM9zB-Q2xgnBsbkG6jS&index=2">
+                    <img src="https://img.youtube.com/vi/mXFkGO7tuBY/0.jpg" alt="video2">
+                    <span><strong>А що, як Земля припинить обертатися [Vsauce]</strong></span>
+                </a>
+                <a href="https://www.youtube.com/watch?v=ljSyeGjJkOs&list=PLS3dH5drwWJYbWMM9zB-Q2xgnBsbkG6jS&index=3">
+                    <img src="https://img.youtube.com/vi/ljSyeGjJkOs/0.jpg" alt="video3">
+                    <span><strong>Дивовижна фізика масок N95 і FFP2 [MinutePhysics]</strong></span>
+                </a>
+                <a href="https://www.youtube.com/watch?v=nqiDCz38xzI&list=PLS3dH5drwWJYbWMM9zB-Q2xgnBsbkG6jS&index=4">
+                    <img src="https://img.youtube.com/vi/nqiDCz38xzI/0.jpg" alt="video4">
+                    <span><strong>Історія Колмена Свіні – негідника, який став героєм</strong></span>
+                </a>
+                <a href="https://www.youtube.com/watch?v=2QZA3riQiFo&list=PLS3dH5drwWJYbWMM9zB-Q2xgnBsbkG6jS&index=5">
+                    <img src="https://img.youtube.com/vi/2QZA3riQiFo/0.jpg" alt="video5">
+                    <span><strong>Річард Фейнман. Магніти</strong></span>
+                </a>
+    </section>
+   </section>
+
+</aside>
+
+
+    </main>
+    <footer>
+        <p>&copy; <strong>2026</strong> by Martynets Oleg. All rights reserved.</p>
+    </footer>
+</header>
+</body>
+</html>
