@@ -1,0 +1,170 @@
+/* =========================================================
+   Лабораторна робота №5
+   Виконав: Мартинець Олег, група МТ-41
+   Блок: header#logos_container (https://lpnu.ua/)
+   ========================================================= */
+
+/* ---------- 1. Базові правила (vendor-prefixes.less:77) ---------- */
+* {
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+}
+
+/* ---------- 2. Шрифт (.fontyourface) ---------- */
+.fontyourface {
+    font-family: 'Roboto', sans-serif;
+    font-style: normal;
+    font-weight: normal;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    color: #333333;
+    background-color: #f2f2f2;
+    line-height: 1.5;
+}
+
+/* ---------- 3. Заголовок сторінки лабораторної ---------- */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+h1 {
+    margin: 0 0 10px 0;
+    font-size: 28px;
+    font-weight: 700;
+    color: #1a1a1a;
+}
+
+.subtitle {
+    margin: 0 0 10px 0;
+    font-size: 16px;
+    font-style: italic;
+    color: #666666;
+}
+
+/* ---------- 4. Посилання (css_EBEnvy:6, normalize.less:92) ---------- */
+a {
+    background-color: transparent;       /* normalize.less:92 */
+    text-decoration: none;               /* css_EBEnvy:6 */
+}
+
+a:link {
+    color: #0076A8;                      /* css_EBEnvy:6 */
+    text-decoration: none;
+    transition: color 0.5s ease-out;
+}
+
+/* ---------- 5. Зображення (scaffolding.less:77, normalize.less:191) ---------- */
+img {
+    vertical-align: middle;              /* scaffolding.less:77 */
+    border: 0;                           /* normalize.less:191 */
+}
+
+/* image.less:7 */
+.img-responsive {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* ---------- 6. header (normalize.less:48) ---------- */
+header {
+    display: block;
+}
+
+/* ---------- 7. Сітка Bootstrap 3: container / row / col-xs-4 ---------- */
+.container {
+    margin-right: auto;
+    margin-left: auto;
+    padding-right: 15px;
+    padding-left: 15px;
+}
+
+@media (min-width: 768px) {
+    .container {
+        width: 750px;
+    }
+}
+
+@media (min-width: 992px) {
+    .container {
+        width: 970px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .container {
+        width: 1170px;
+    }
+}
+
+.row {
+    margin-right: -15px;
+    margin-left: -15px;
+}
+
+.col-xs-4 {
+    position: relative;
+    float: left;
+    width: 33.33333333%;
+    min-height: 1px;
+    padding-right: 15px;
+    padding-left: 15px;
+}
+
+/* clearfix: псевдоелементи ::before / ::after, що видно в DOM */
+.container::before,
+.container::after,
+.row::before,
+.row::after,
+.clearfix::before,
+.clearfix::after {
+    display: table;
+    content: " ";
+}
+
+.container::after,
+.row::after,
+.clearfix::after {
+    clear: both;
+}
+
+/* ---------- 8. Реальні стилі блоку #logos_container (css_EBEnvy) ---------- */
+
+/* css_EBEnvy...css:6 */
+#logos_container {
+    padding: 0.75rem 0;
+    background-color: #ffffff;           /* фон білий (додано за виглядом сторінки) */
+}
+
+/* css_EBEnvy...css:8 — посилання всередині блоку */
+#logos_container a {
+    text-align: center;
+}
+
+/* css_EBEnvy...css:8 — зображення всередині блоку */
+#logos_container img {
+    margin-left: auto;
+    margin-right: auto;
+    width: 150px;
+}
+
+/* ---------- 9. Футер з ПІБ та групою ---------- */
+footer {
+    margin-top: 40px;
+    padding: 15px 20px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+    background-color: #1a5ea8;
+}
+
+footer p {
+    margin: 0;
+}
