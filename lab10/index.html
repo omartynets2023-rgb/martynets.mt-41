@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Лабораторна робота №10</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #eef2f6;
+            color: #123451;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background-color: #123451;
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        header h1 {
+            margin: 0 0 15px;
+            font-size: 32px;
+        }
+
+        header p {
+            margin: 0;
+            color: #eab34c;
+            font-size: 18px;
+        }
+
+        main {
+            width: 90%;
+            max-width: 1100px;
+            margin: 35px auto;
+            flex: 1;
+        }
+
+        .info {
+            background-color: white;
+            padding: 25px;
+            border-left: 5px solid #eab34c;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .info h2 {
+            margin-top: 0;
+        }
+
+        .info p {
+            line-height: 1.7;
+        }
+
+        .tasks {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .task {
+            background-color: white;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: 0.3s;
+        }
+
+        .task:hover {
+            transform: translateY(-5px);
+            border-color: #eab34c;
+        }
+
+        .task h2 {
+            margin-top: 0;
+            font-size: 22px;
+        }
+
+        .task p {
+            line-height: 1.6;
+        }
+
+        .task button {
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        button {
+            background-color: #123451;
+            color: white;
+            border: none;
+            padding: 14px 22px;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #245678;
+        }
+
+        .result-panel {
+            display: none;
+            background-color: white;
+            margin-top: 30px;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .result-panel.visible {
+            display: block;
+            animation: showPanel 0.3s ease;
+        }
+
+        .result-panel h2 {
+            border-bottom: 3px solid #eab34c;
+            padding-bottom: 15px;
+        }
+
+        .result-panel p {
+            line-height: 1.7;
+        }
+
+        pre {
+            background-color: #17232e;
+            color: #a5e5b4;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: Consolas, monospace;
+            font-size: 16px;
+            line-height: 1.6;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        #taskOutput {
+            background-color: #edf7ef;
+            color: #18592c;
+            border-left: 4px solid #32934d;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .close-button {
+            background-color: #a83232;
+        }
+
+        .close-button:hover {
+            background-color: #812626;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 30px;
+            color: #123451;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            background-color: #123451;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        footer p {
+            margin: 7px;
+        }
+
+        @keyframes showPanel {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .tasks {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .tasks {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 25px;
+            }
+
+            .result-panel {
+                padding: 15px;
+            }
+
+            .actions button {
+                width: 100%;
+            }
+
+            pre {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Лабораторна робота №10</h1>
+        <p>Робота з циклами в JavaScript</p>
+    </header>
+
+    <main>
+
+        <section class="info">
+
+            <h2>Мета роботи</h2>
+
+            <p>
+                Ознайомитися з циклами for, while та do-while,
+                навчитися використовувати функції prompt(),
+                alert() та console.log() для взаємодії
+                з користувачем.
+            </p>
+
+            <p>
+                <strong>Порядковий номер:</strong> 17
+            </p>
+
+            <p>
+                <strong>Варіант:</strong> 1
+            </p>
+
+            <p>
+                Виберіть завдання та натисніть кнопку
+                виконання. Результати відображатимуться
+                на сторінці та в консолі браузера.
+            </p>
+
+        </section>
+
+        <section class="tasks">
+
+            <article class="task">
+
+                <h2>Завдання 1</h2>
+
+                <h3>Ромб із цифр</h3>
+
+                <p>
+                    Побудувати ромб із цифр заданого
+                    користувачем розміру n за допомогою
+                    вкладених циклів for.
+                </p>
+
+                <button type="button" data-task="1">
+                    Виконати завдання 1
+                </button>
+
+            </article>
+
+            <article class="task">
+
+                <h2>Завдання 2</h2>
+
+                <h3>Сума числового ряду</h3>
+
+                <p>
+                    Побудувати числовий ряд
+                    S = 1 + 1/2 + 1/3 + ... + 1/n
+                    та обчислити його суму.
+                </p>
+
+                <button type="button" data-task="2">
+                    Виконати завдання 2
+                </button>
+
+            </article>
+
+            <article class="task">
+
+                <h2>Завдання 3</h2>
+
+                <h3>Вгадай число</h3>
+
+                <p>
+                    Вгадати випадкове число від 1 до 20,
+                    використовуючи підказки програми
+                    та цикл do-while.
+                </p>
+
+                <button type="button" data-task="3">
+                    Розпочати гру
+                </button>
+
+            </article>
+
+        </section>
+
+        <section class="result-panel" id="resultPanel">
+
+            <h2 id="taskTitle"></h2>
+
+            <h3>Умова завдання</h3>
+            <p id="taskDescription"></p>
+
+            <h3>Результат виконання</h3>
+            <pre id="taskOutput"></pre>
+
+            <h3>Програмний код</h3>
+            <pre id="taskCode"></pre>
+
+            <h3>Пояснення</h3>
+            <p id="taskExplanation"></p>
+
+            <div class="actions">
+
+                <button type="button" id="repeatTask">
+                    Виконати повторно
+                </button>
+
+                <button
+                    type="button"
+                    id="closeTask"
+                    class="close-button"
+                >
+                    Закрити завдання
+                </button>
+
+            </div>
+
+        </section>
+
+        <a class="back-link" href="../index.html">
+            ← Повернутися до списку лабораторних робіт
+        </a>
+
+    </main>
+
+    <footer>
+        <p>Виконав: Мартинець Олег</p>
+        <p>Група: МТ-41</p>
+        <p>Варіант №1</p>
+        <p>Лабораторна робота №10</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+
+</body>
+</html>
