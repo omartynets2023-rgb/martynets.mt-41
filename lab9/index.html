@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторна робота №9</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #eef2f6;
+            color: #123451;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: #123451;
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        header h1 {
+            margin: 0 0 15px;
+        }
+
+        header p {
+            color: #eab34c;
+            font-size: 18px;
+            margin: 0;
+        }
+
+        main {
+            width: 90%;
+            max-width: 1100px;
+            margin: 35px auto;
+            flex: 1;
+        }
+
+        .info {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 5px solid #eab34c;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px #00000010;
+        }
+
+        .info p {
+            line-height: 1.6;
+        }
+
+        .tasks {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .task {
+            background: white;
+            color: #123451;
+            padding: 25px;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            text-align: left;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 16px;
+            box-shadow: 0 4px 12px #00000010;
+            transition: 0.3s;
+        }
+
+        .task:hover {
+            transform: translateY(-5px);
+            border-color: #eab34c;
+        }
+
+        .task.active {
+            border-color: #eab34c;
+            background: #fff9eb;
+        }
+
+        .task h3 {
+            margin-top: 0;
+        }
+
+        .task p {
+            line-height: 1.6;
+        }
+
+        .task span {
+            color: #92620c;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .result-panel {
+            display: none;
+            background: white;
+            margin-top: 30px;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px #00000010;
+        }
+
+        .result-panel.visible {
+            display: block;
+            animation: show 0.3s ease;
+        }
+
+        .result-panel h2 {
+            border-bottom: 3px solid #eab34c;
+            padding-bottom: 15px;
+        }
+
+        .result-panel p {
+            line-height: 1.7;
+        }
+
+        pre {
+            background: #17232e;
+            color: #a5e5b4;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 15px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .output {
+            background: #edf7ef;
+            color: #18592c;
+            border-left: 4px solid #32934d;
+        }
+
+        .action-button {
+            background: #123451;
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        .action-button:hover {
+            background: #245678;
+        }
+
+        .close-button {
+            background: #a83232;
+        }
+
+        .close-button:hover {
+            background: #812626;
+        }
+
+        footer {
+            background: #123451;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        footer p {
+            margin: 7px;
+        }
+
+        @keyframes show {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .tasks {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .tasks {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 25px;
+            }
+
+            .result-panel {
+                padding: 15px;
+            }
+
+            .action-button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Лабораторна робота №9</h1>
+        <p>Ініціалізація змінних. Робота з JavaScript</p>
+    </header>
+
+    <main>
+
+        <section class="info">
+            <h2>Мета роботи</h2>
+
+            <p>
+                Дослідження змінних var, let та const,
+                механізму hoisting, областей видимості,
+                типів даних та приведення типів у JavaScript.
+            </p>
+
+            <p>
+                Натисніть на відповідне завдання для перегляду
+                програмного коду, результату виконання та пояснення.
+                Результати також відображаються в консолі браузера.
+            </p>
+        </section>
+
+        <section class="tasks">
+
+            <button class="task" data-task="1">
+                <h3>Завдання 1</h3>
+                <p>
+                    Дослідження механізму hoisting
+                    для змінних var, let та const.
+                </p>
+                <span>Відкрити завдання →</span>
+            </button>
+
+            <button class="task" data-task="2">
+                <h3>Завдання 2</h3>
+                <p>
+                    Дослідження області видимості
+                    змінних після блоку if.
+                </p>
+                <span>Відкрити завдання →</span>
+            </button>
+
+            <button class="task" data-task="3">
+                <h3>Завдання 3</h3>
+                <p>
+                    Автоматичне приведення типів
+                    та порівняння значень.
+                </p>
+                <span>Відкрити завдання →</span>
+            </button>
+
+            <button class="task" data-task="4">
+                <h3>Завдання 4</h3>
+                <p>
+                    Робота з об'єктами та використання
+                    методу Object.freeze().
+                </p>
+                <span>Відкрити завдання →</span>
+            </button>
+
+            <button class="task" data-task="5">
+                <h3>Завдання 5</h3>
+                <p>
+                    Визначення типів даних за допомогою
+                    функції checkType().
+                </p>
+                <span>Відкрити завдання →</span>
+            </button>
+
+        </section>
+
+        <button class="action-button" id="runAll">
+            Виконати всі завдання
+        </button>
+
+        <section class="result-panel" id="resultPanel">
+
+            <h2 id="taskTitle"></h2>
+
+            <h3>Умова завдання</h3>
+            <p id="taskDescription"></p>
+
+            <h3>Програмний код</h3>
+            <pre id="taskCode"></pre>
+
+            <h3>Результат виконання</h3>
+            <pre class="output" id="taskOutput"></pre>
+
+            <h3>Пояснення результату</h3>
+            <p id="taskExplanation"></p>
+
+            <button class="action-button" id="repeatTask">
+                Виконати повторно
+            </button>
+
+            <button
+                class="action-button close-button"
+                id="closeTask"
+            >
+                Закрити завдання
+            </button>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Виконав: Мартинець Олег</p>
+        <p>Група: МТ-41</p>
+        <p>Лабораторна робота №9</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+
+</body>
+</html>
